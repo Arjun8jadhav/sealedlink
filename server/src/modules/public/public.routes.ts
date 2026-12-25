@@ -38,6 +38,7 @@ const submitSchema = z.object({
         questionId: z.string().uuid(),
         value: z.string().max(5000).optional(),
         values: z.array(z.string().max(500)).optional(),
+        note: z.string().trim().max(2000).optional(),
       })
     )
     .min(1, 'At least one answer is required'),
@@ -291,6 +292,10 @@ publicRouter.post('/forms/:hashId/submit', async (req, res) => {
           .filter((l): l is string => Boolean(l));
       } else {
         storedValue.value = ans.value ?? '';
+      }
+
+      if (ans.note) {
+        storedValue.note = ans.note;
       }
 
       answerRows.push({

@@ -99,6 +99,11 @@ export function ResponseDetailPage() {
               <p className="text-base font-medium text-stone-900">
                 {formatAnswer(ans.answerValue)}
               </p>
+              {ans.answerValue.note && (
+                <p className="text-sm text-stone-600 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 mt-2">
+                  {ans.answerValue.note}
+                </p>
+              )}
             </div>
           ))}
         </Card>

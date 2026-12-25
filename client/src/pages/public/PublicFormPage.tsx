@@ -31,6 +31,7 @@ type Stage =
 interface AnswerDraft {
   value?: string;
   values?: string[];
+  note?: string;
 }
 
 export function PublicFormPage() {
@@ -139,6 +140,7 @@ export function PublicFormPage() {
           questionId,
           value: v.value,
           values: v.values,
+          note: v.note?.trim() || undefined,
         }));
 
       const res = await apiRequest<{ ok: boolean; confirmationMessage: string }>(
@@ -200,7 +202,10 @@ export function PublicFormPage() {
     if (!currentQuestion || submitting) return;
     setAnswers((prev) => ({
       ...prev,
-      [currentQuestion.id]: { value: opt.id },
+      [currentQuestion.id]: {
+        value: opt.id,
+        note: prev[currentQuestion.id]?.value === opt.id ? prev[currentQuestion.id]?.note : undefined,
+      },
     }));
   }
 
@@ -444,6 +449,30 @@ export function PublicFormPage() {
                       );
                     })}
                   </div>
+
+                  {willSubmit && selectedOpt && (
+                    <div className="space-y-1.5 pt-1 animate-fade-slide">
+                      <label className={`block text-xs font-medium ${activeTheme.mutedText}`}>
+                        Add an optional note before submitting
+                      </label>
+                      <textarea
+                        rows={3}
+                        maxLength={2000}
+                        value={answers[currentQuestion.id]?.note ?? ''}
+                        onChange={(e) =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            [currentQuestion.id]: {
+                              ...prev[currentQuestion.id],
+                              note: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Say anything you'd like (completely optional)..."
+                        className={`w-full rounded-2xl border p-3.5 text-sm outline-none transition-all ${activeTheme.inputClass}`}
+                      />
+                    </div>
+                  )}
 
                   <button
                     type="button"

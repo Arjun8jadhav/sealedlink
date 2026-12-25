@@ -42,6 +42,7 @@ export interface StoredAnswerValue {
   value?: string;
   values?: string[];
   selectedLabels?: string[];
+  note?: string;
 }
 
 export interface SubmissionAnswer {

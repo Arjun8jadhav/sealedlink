@@ -29,13 +29,14 @@ function escapeHtml(text: string): string {
 }
 
 function formatAnswer(answer: StoredAnswerValue): string {
-  if (answer.selectedLabels && answer.selectedLabels.length > 0) {
-    return answer.selectedLabels.join(', ');
-  }
-  if (answer.values && answer.values.length > 0) {
-    return answer.values.join(', ');
-  }
-  return answer.value ?? '—';
+  const base =
+    answer.selectedLabels && answer.selectedLabels.length > 0
+      ? answer.selectedLabels.join(', ')
+      : answer.values && answer.values.length > 0
+        ? answer.values.join(', ')
+        : (answer.value ?? '—');
+
+  return answer.note ? `${base} (Note: ${answer.note})` : base;
 }
 
 /**
