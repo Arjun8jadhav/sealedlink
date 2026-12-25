@@ -15,7 +15,7 @@ const MOODS: Record<MoodKey, { surface: string; button: string; question: string
 
 const serif = "font-['Newsreader',Georgia,serif]";
 const focus = "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8285A] focus-visible:ring-offset-2";
-const primary = `inline-block rounded-full bg-[#2A1B38] px-6 py-3 font-semibold text-white transition hover:bg-[#A8285A] ${focus}`;
+const primary = `rounded-full bg-[#2A1B38] px-6 py-3 font-semibold text-white transition hover:bg-[#A8285A] ${focus}`;
 
 function DemoCard() {
   const [step, setStep] = useState<"name" | "question" | "sealed">("name");
@@ -118,18 +118,18 @@ export default function LandingPage() {
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }`}</style>
 
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <a href="#top" className={`${serif} flex items-center gap-2 text-2xl ${focus}`}>
+        <a href="#top" className={`${serif} flex shrink-0 items-center gap-2 text-2xl ${focus}`}>
           <span className="grid h-8 w-8 place-items-center rounded-full bg-[#A8285A] text-white"><Lock className="h-4 w-4" aria-hidden /></span>
           SealedLink
         </a>
         <nav aria-label="Main" className="hidden gap-8 md:flex">
           {[["How it works", "#how"], ["Moods", "#moods"], ["FAQ", "#faq"]].map(([label, href]) => (
-            <a key={href} href={href} className={`hover:text-[#A8285A] ${focus}`}>{label}</a>
+            <a key={href} href={href} className={`whitespace-nowrap hover:text-[#A8285A] ${focus}`}>{label}</a>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-4">
           <Link to="/admin/login" className={`whitespace-nowrap ${focus}`}>Sign In</Link>
-          <Link to="/admin/login" className={`${primary} hidden sm:inline-block`}>Create a Private Link</Link>
+          <Link to="/admin/login" className={`${primary} hidden whitespace-nowrap sm:inline-block`}>Create a Private Link</Link>
         </div>
       </header>
 
@@ -144,7 +144,7 @@ export default function LandingPage() {
               For people who find the words later, on their own. Send one private, single-use link. They open it when they’re ready and answer at their own pace.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link to="/admin/login" className={primary}>Create a Private Link</Link>
+              <Link to="/admin/login" className={`${primary} inline-block`}>Create a Private Link</Link>
               <a href="#how" className={`underline underline-offset-4 ${focus}`}>See how it works</a>
             </div>
           </div>
@@ -218,7 +218,7 @@ export default function LandingPage() {
 
         <section className="px-5 pb-24 text-center">
           <h2 className={`${h2} mx-auto max-w-2xl`}>Take your time writing it. They can take theirs answering.</h2>
-          <Link to="/admin/login" className={`${primary} mt-8`}>Create a Private Link</Link>
+          <Link to="/admin/login" className={`${primary} mt-8 inline-block`}>Create a Private Link</Link>
         </section>
       </main>
 
